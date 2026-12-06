@@ -1,0 +1,48 @@
+body{
+    margin: 0;
+    padding: 40px 16px;
+    font-family: "times new roman", times, serif;
+    color: #2b2b2b;
+    background-color: #ffffff;   
+}
+h1{
+    color: #C2185B;
+    font-size: 26px;
+    text-align: center;
+    margin: 0 0 22px;
+}
+.bocuc-2-cot{
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    max-width: 860px;
+    margin: 0 auto;
+}
+.anh-banner{
+    width: 100%;
+}
+.nhan-muc{
+    display: inline-block;
+    background-color: #FFC0CB;
+    color: #000000;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 4px 10px;
+    margin: 0 0 8px; 
+}
+.ds-vuong{
+    list-style-type: square;
+    line-height: 1.9;
+    margin: 0 0 20px;
+}
+.ds-tron{
+    list-style-type: circle;
+    line-height: 1.9;
+    margin: 0 0 20px;
+}
+.ban-quyen{
+    text-align: center;
+    color: #0000EE;
+    text-decoration: underline;
+    margin: 24px 0 0;
+}
