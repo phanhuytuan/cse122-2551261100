@@ -1,0 +1,198 @@
+:root {
+    --primary: #0f766e;
+    --primary-hover: #0d625c;
+    --white: #ffffff;
+    --bg-page: #f1f5f9;
+    --text-main: #1e293b;
+    --text-dark: #0f172a;
+    --text-label: #334155;
+    --border-color: #cbd5e1;
+    --placeholder: #64748b;
+    --btn-secondary-bg: #e2e8f0;
+    --focus-ring: rgba(15, 118, 110, 0.25);
+    --shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 16px;
+    background-color: var(--bg-page);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-main);
+}
+
+.the-form {
+    width: 660px;
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+header {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 20px 26px;
+}
+
+header h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+}
+
+header p {
+    margin: 0;
+    font-size: 13.5px;
+    opacity: 0.92;
+}
+
+.noi-dung-form {
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.dong-2-cot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.nhom-truong {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nhom-truong label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-label);
+}
+
+.nhom-truong input,
+.nhom-truong select,
+.nhom-truong textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text-dark);
+    background-color: var(--white);
+}
+
+.nhom-truong input::placeholder,
+.nhom-truong textarea::placeholder {
+    color: var(--placeholder);
+}
+
+.nhom-truong input:focus,
+.nhom-truong select:focus,
+.nhom-truong textarea:focus {
+    outline: 2px solid var(--focus-ring);
+    border-color: var(--primary);
+}
+
+.dong-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-label);
+}
+
+.dong-checkbox input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+}
+
+.nhom-nut {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-gui {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-gui:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-nhap-lai {
+    background-color: var(--btn-secondary-bg);
+    color: var(--text-main);
+}
+
+.btn-nhap-lai:hover {
+    background-color: var(--border-color);
+}
+
+@media (max-width: 600px) {
+    .dong-2-cot {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-page: #0f172a;
+        --text-main: #e2e8f0;
+        --text-dark: #f1f5f9;
+        --text-label: #cbd5e1;
+        --border-color: #334155;
+        --primary-hover: #14b8a6;
+        --focus-ring: rgba(45, 212, 191, 0.3);
+        --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .the-form {
+        background-color: #1e293b;
+    }
+
+    header {
+        background-color: #0d5c56;
+    }
+
+    .nhom-truong input,
+    .nhom-truong select,
+    .nhom-truong textarea {
+        background-color: var(--bg-page);
+    }
+
+    .nhom-truong input:focus,
+    .nhom-truong select:focus,
+    .nhom-truong textarea:focus {
+        border-color: var(--primary-hover);
+    }
+
+    .btn-nhap-lai {
+        background-color: var(--border-color);
+    }
+
+    .btn-nhap-lai:hover {
+        background-color: #475569;
+    }
+}
