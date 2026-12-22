@@ -1,0 +1,126 @@
+:root {
+  --color-page-bg: #fffdf7;
+  --color-text: #1f2937;
+  --color-accent: #e65100;
+  --color-aside-border: #2e7d32;
+  --color-aside-bg: #f4fbf4;
+  --color-aside-title: #2e7d32;
+  --color-image-shadow: rgba(0, 0, 0, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background-color: var(--color-page-bg);
+  font-family: Georgia, "Times New Roman", Times, serif;
+  color: var(--color-text);
+}
+
+.trang-bai-viet {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1.25;
+}
+
+h1 span {
+  display: block;
+  font-size: 0.6em;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.cot-bai {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.cot-bai p {
+  margin: 0 0 14px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  text-align: justify;
+}
+
+.cot-bai p:last-child {
+  margin-bottom: 0;
+}
+
+.cot-bai p:first-of-type::first-letter {
+  color: var(--color-accent);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 0.88;
+  float: left;
+  margin: 4px 8px 0 0;
+}
+
+.anh-bai img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px var(--color-image-shadow);
+}
+
+aside.huong-vi {
+  border: 2px solid var(--color-aside-border);
+  background-color: var(--color-aside-bg);
+  border-radius: 8px;
+  padding: 16px 22px;
+}
+
+aside.huong-vi h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--color-aside-title);
+}
+
+aside.huong-vi ul {
+  margin: 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 32px;
+  line-height: 1.8;
+  font-size: 14.5px;
+}
+
+aside.huong-vi li {
+  break-inside: avoid;
+}
+
+@media (max-width: 680px) {
+  .cot-bai {
+    grid-template-columns: 1fr;
+  }
+
+  aside.huong-vi ul {
+    columns: 1;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #0f172a;
+    --color-text: #e2e8f0;
+    --color-accent: #fb923c;
+    --color-aside-border: #4ade80;
+    --color-aside-bg: #14261c;
+    --color-aside-title: #86efac;
+    --color-image-shadow: rgba(0, 0, 0, 0.45);
+  }
+}
