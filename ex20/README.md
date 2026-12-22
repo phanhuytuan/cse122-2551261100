@@ -2,7 +2,7 @@
 
 ## Giới thiệu bài tập
 
-Bài thực hành số 20 học phần **Nền tảng Phát triển Web (CSE122)** — nâng cấp bài tập hiệu ứng ảnh từ IE Filter cũ sang chuẩn **CSS3 Filter, Transform và SVG Filter** hiện đại với 13 nút hiệu ứng tương tác trực tiếp (`Gray`, `Xray`, `Invert`, `FlipH`, `FlipV`, `Glow`, `Shadow`, `Bold Shadow`, `DropShadow`, `Blur`, `Wave`, `Mask`, `Alpha`).
+Bài thực hành số 20 học phần **Nền tảng Phát triển Web (CSE122)** — xây dựng trang thử nghiệm hiệu ứng ảnh bằng **CSS3 Filter, Transform và SVG Filter** hiện đại với 13 nút hiệu ứng tương tác trực tiếp (`Gray`, `Xray`, `Invert`, `FlipH`, `FlipV`, `Glow`, `Shadow`, `Bold Shadow`, `DropShadow`, `Blur`, `Wave`, `Mask`, `Alpha`).
 
 ## Minh họa giao diện
 
@@ -10,22 +10,23 @@ Bài thực hành số 20 học phần **Nền tảng Phát triển Web (CSE122)
 
 ## Công nghệ sử dụng
 
-- **HTML5 & SVG:** Khung trưng bày `.khung-anh` (`aria-describedby="effect-status"`), thanh điều khiển `.thanh-nut` (`role="toolbar"`) gồm 13 nút hiệu ứng, bộ lọc `<svg><filter id="song">` (`feTurbulence` + `feDisplacementMap`) tạo hiệu ứng gợn sóng Wave, và `<script src="js/script.js" defer>`.
+- **HTML5 & SVG:** Khung trưng bày `.khung-anh` chứa ảnh `#anh-hoa` và chữ nghệ thuật `.chu-nghe-thuat`, thanh điều khiển `#thanh-nut` gồm 13 nút gắn `data-effect`, cùng bộ lọc `<svg class="svg-loc"><filter id="song">` (`feTurbulence` + `feDisplacementMap`) tạo hiệu ứng gợn sóng Wave.
 - **CSS3:**
+  - Khai báo biến màu bằng `:root` với giao diện nền tối hiện đại.
   - Chữ nghệ thuật **“Special For You”** ánh kim chuyển sắc bằng `linear-gradient` và `background-clip: text`.
-  - Đủ 13 hiệu ứng `filter` (`grayscale`, `invert`, `drop-shadow`, `blur`, `opacity`, `url(#song)`) và `transform` (`scaleX(-1)`, `scaleY(-1)`) với `transition` mượt, mặc định chọn `Gray`.
-  - Hỗ trợ `:focus-visible`, `@media print`, `prefers-reduced-motion`, `prefers-color-scheme: light` và Responsive (`768px` / `480px`).
-- **JavaScript (ES6+):** Event Delegation trên `.thanh-nut`, cập nhật trạng thái active màu xanh `#0d6efd`, nhãn trạng thái hiệu ứng đang bật (`#effect-status`), thuộc tính `aria-pressed` và điều hướng bàn phím (`Arrow`, `Home`, `End`).
+  - Đủ 13 lớp hiệu ứng `.hieu-ung-*` dùng `filter` (`grayscale`, `invert`, `drop-shadow`, `blur`, `opacity`, `brightness`, `sepia`, `saturate`, `hue-rotate`, `url(#song)`) và `transform` (`scaleX(-1)`, `scaleY(-1)`) với `transition` mượt, mặc định bật `Gray`.
+  - Hỗ trợ giao diện Responsive (`@media (max-width: 600px)`) và chế độ tối `@media (prefers-color-scheme: dark)`.
+- **JavaScript (ES6+):** Dùng Event Delegation trên `#thanh-nut` (`event.target.closest("button")`), cập nhật class `.active` màu xanh `#0d6efd` cho nút đang chọn và gán class `hieu-ung-${tenHieuUng}` lên `#anh-hoa`.
 
 ## Cấu trúc thư mục
 
 ```text
 ex20/
-├── index.html          # Cấu trúc khung trưng bày, thanh 13 nút hiệu ứng và SVG Filter
+├── index.html          # Cấu trúc khung trưng bày, 13 nút hiệu ứng và SVG Filter
 ├── css/
 │   └── style.css       # Định kiểu 13 hiệu ứng CSS3 Filter/Transform & Responsive
 ├── js/
-│   └── script.js       # Xử lý chuyển đổi hiệu ứng, trạng thái active & phím tắt
+│   └── script.js       # Xử lý sự kiện click nút để đổi hiệu ứng ảnh
 ├── images/
 │   ├── hoahong.gif     # Ảnh mẫu áp dụng hiệu ứng
 │   └── preview.png     # Ảnh chụp minh họa giao diện
@@ -42,7 +43,7 @@ ex20/
 2. Mở thư mục `ex20` trong **Visual Studio Code**.
 3. Cài tiện ích **Live Server** (tác giả *Ritwick Dey*) từ mục **Extensions** (`Ctrl + Shift + X`).
 4. Mở `index.html`, nhấn chuột phải chọn **Open with Live Server** (hoặc nhấn **Go Live**).
-5. Nhấn vào từng nút hiệu ứng (hoặc dùng phím mũi tên, `Home`, `End`) để xem ảnh thay đổi trực tiếp.
+5. Nhấn vào từng nút hiệu ứng bên dưới khung ảnh để xem ảnh thay đổi trực tiếp.
 
 ## Tác giả & Liên hệ
 
