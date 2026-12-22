@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký tài khoản</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <form class="the-dk" id="form-dang-ky" novalidate>
+    <header>
+      <h1>Đăng ký tài khoản</h1>
+      <p>Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+    </header>
+
+    <div class="nhom-truong">
+      <label for="ho-ten">Họ và tên</label>
+      <input id="ho-ten" name="hoTen" type="text" placeholder="Nguyễn Văn An">
+      <div class="tb" id="tb-ho-ten"></div>
+    </div>
+
+    <div class="nhom-truong">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="an.nv@tlu.edu.vn">
+      <div class="tb" id="tb-email"></div>
+    </div>
+
+    <div class="nhom-truong">
+      <label for="mat-khau">Mật khẩu</label>
+      <input id="mat-khau" name="matKhau" type="password" placeholder="Nhập ít nhất 6 ký tự">
+      <div class="tb" id="tb-mat-khau"></div>
+    </div>
+
+    <div class="nhom-truong">
+      <label for="xac-nhan">Xác nhận mật khẩu</label>
+      <input id="xac-nhan" name="xacNhan" type="password" placeholder="Nhập lại mật khẩu">
+      <div class="tb" id="tb-xac-nhan"></div>
+    </div>
+
+    <button type="submit">Đăng ký</button>
+    <div class="ket-qua" id="ket-qua"></div>
+  </form>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
