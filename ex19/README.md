@@ -2,7 +2,7 @@
 
 ## Giới thiệu bài tập
 
-Bài thực hành số 19 học phần **Nền tảng Phát triển Web (CSE122)** — thiết kế trang giới thiệu địa danh **“Mũi Né – Huyền bí và quyến rũ”** với bố cục 2 cột ảnh trái – chữ phải (`300px 1fr`), tiêu đề vàng đồng đổ bóng kép (`text-shadow`), khung nội dung viền nét đứt màu cam (`2px dashed #E07B00`) và tô nổi bật từ khóa địa danh.
+Bài thực hành số 19 học phần **Nền tảng Phát triển Web (CSE122)** — thiết kế trang giới thiệu địa danh **“Mũi Né – Huyền bí và quyến rũ”** với bố cục 2 cột ảnh trái – chữ phải (`300px 1fr`), tiêu đề vàng đồng đổ bóng kép (`text-shadow`), khung nội dung viền nét đứt màu cam (`2px dashed #e07b00`) và tô nổi bật từ khóa địa danh.
 
 ## Minh họa giao diện
 
@@ -10,13 +10,14 @@ Bài thực hành số 19 học phần **Nền tảng Phát triển Web (CSE122)
 
 ## Công nghệ sử dụng
 
-- **HTML5:** Cấu trúc ngữ nghĩa (`main`, `article`, `figure`, `section`, `h1`, `strong`).
+- **HTML5:** Cấu trúc trang với `main`, `section`, `h1`, `p`, `img`, `strong.dia-danh`.
 - **CSS3:**
-  - Bố cục 2 cột bằng CSS Grid (`grid-template-columns: 300px 1fr; gap: 24px`).
+  - Khai báo hệ thống biến màu trong `:root`.
+  - Bố cục 2 cột bằng CSS Grid (`grid-template-columns: 300px 1fr; gap: 24px`) trên `.bo-cuc-muine`.
   - Ảnh đồi cát bo góc `8px` kết hợp đổ bóng `box-shadow`.
-  - Tiêu đề màu vàng đồng `#C9A227`, cỡ `28px`, đổ bóng kép nổi khối `text-shadow`.
-  - Khung nội dung viền nét đứt `2px dashed #E07B00`, bo góc `8px` và từ khóa nổi bật (`Phan Thiết`, `Hòn Rơm`).
-  - Hỗ trợ giao diện Responsive (`900px` / `720px`), `prefers-reduced-motion`, `@media print` và chế độ tối `@media (prefers-color-scheme: dark)`.
+  - Tiêu đề màu vàng đồng `#c9a227`, cỡ `28px`, đổ bóng kép nổi khối `text-shadow`.
+  - Khung nội dung `.khung-noi-dung` viền nét đứt `2px dashed #e07b00`, bo góc `8px`, nền sáng và từ khóa nổi bật `.dia-danh` (`Phan Thiết`, `Hòn Rơm`).
+  - Hỗ trợ giao diện Responsive (`@media (max-width: 720px)` xếp dọc 1 cột) và chế độ tối `@media (prefers-color-scheme: dark)`.
 
 ## Cấu trúc thư mục
 
