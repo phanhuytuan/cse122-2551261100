@@ -1,0 +1,100 @@
+:root {
+  --color-page-bg: #fffdf7;
+  --color-surface: #ffffff;
+  --color-text: #1f2937;
+  --color-title-gold: #c9a227;
+  --color-title-shadow-primary: rgba(201, 162, 39, 0.35);
+  --color-title-shadow-secondary: rgba(0, 0, 0, 0.14);
+  --color-dashed-border: #e07b00;
+  --color-highlight: #d9480f;
+  --color-image-shadow: rgba(0, 0, 0, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 36px 16px;
+  background-color: var(--color-page-bg);
+  font-family: Georgia, "Times New Roman", Times, serif;
+  color: var(--color-text);
+}
+
+.trang-dia-danh {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.bo-cuc-muine {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.cot-anh img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px var(--color-image-shadow);
+}
+
+.cot-noi-dung h1 {
+  margin: 0 0 16px;
+  font-size: 28px;
+  color: var(--color-title-gold);
+  text-shadow:
+    1px 1px 0 var(--color-title-shadow-primary),
+    3px 3px 6px var(--color-title-shadow-secondary);
+}
+
+.khung-noi-dung {
+  border: 2px dashed var(--color-dashed-border);
+  border-radius: 8px;
+  padding: 18px 22px;
+  background-color: var(--color-surface);
+}
+
+.khung-noi-dung p {
+  margin: 0 0 14px;
+  font-size: 15.5px;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+.khung-noi-dung p:last-child {
+  margin-bottom: 0;
+}
+
+.dia-danh {
+  color: var(--color-highlight);
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .bo-cuc-muine {
+    grid-template-columns: 1fr;
+  }
+
+  .cot-anh img {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #0f172a;
+    --color-surface: #1e293b;
+    --color-text: #e2e8f0;
+    --color-title-gold: #facc15;
+    --color-title-shadow-primary: rgba(250, 204, 21, 0.25);
+    --color-title-shadow-secondary: rgba(0, 0, 0, 0.55);
+    --color-dashed-border: #f59e0b;
+    --color-highlight: #fb923c;
+    --color-image-shadow: rgba(0, 0, 0, 0.5);
+  }
+}
