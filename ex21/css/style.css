@@ -1,0 +1,198 @@
+:root {
+  --color-page-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-primary: #c62828;
+  --color-primary-dark: #8e0000;
+  --color-on-primary: #ffffff;
+  --color-menu-hover: rgba(255, 255, 255, 0.16);
+  --color-menu-divider: rgba(255, 255, 255, 0.18);
+  --color-topic-bg: #fef3c7;
+  --color-topic-border: #fde68a;
+  --color-text: #1f2937;
+  --color-text-muted: #4b5563;
+  --color-border: #e5e7eb;
+  --color-shadow: rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-page-bg);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--color-text);
+}
+
+.portal-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 200px 1fr 180px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "banner banner banner"
+    "menu main qc";
+}
+
+.portal-banner {
+  grid-area: banner;
+  background:
+    linear-gradient(90deg, rgba(198, 40, 40, 0.92), rgba(142, 0, 0, 0.88)),
+    url("../images/Nen_banner.jpg") center / cover no-repeat;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.banner-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+.portal-banner h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.portal-menu {
+  grid-area: menu;
+  background: linear-gradient(180deg, var(--color-primary), var(--color-primary-dark));
+  color: var(--color-on-primary);
+  padding: 12px 0;
+}
+
+.portal-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.portal-menu li {
+  border-bottom: 1px solid var(--color-menu-divider);
+}
+
+.portal-menu a {
+  display: block;
+  padding: 11px 16px;
+  color: var(--color-on-primary);
+  text-decoration: none;
+  font-size: 13.5px;
+  transition: background-color 0.2s ease;
+}
+
+.portal-menu a:hover,
+.portal-menu a.active {
+  background-color: var(--color-menu-hover);
+  font-weight: 600;
+}
+
+.portal-main {
+  grid-area: main;
+  background-color: var(--color-surface);
+  padding: 24px 28px;
+}
+
+.portal-main h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  color: var(--color-primary);
+}
+
+.topic-bar {
+  background-color: var(--color-topic-bg);
+  border: 1px solid var(--color-topic-border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13.5px;
+  color: var(--color-text);
+}
+
+.exercise-box {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 18px 20px;
+  background-color: var(--color-surface);
+  box-shadow: 0 4px 12px var(--color-shadow);
+}
+
+.exercise-desc {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.demo-content {
+  text-align: center;
+  padding: 12px 0;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.demo-content p {
+  margin: 0;
+}
+
+.portal-ads {
+  grid-area: qc;
+  background-color: var(--color-page-bg);
+  border-left: 1px solid var(--color-border);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.portal-ads img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+}
+
+@media (max-width: 768px) {
+  .portal-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      "banner"
+      "menu"
+      "main"
+      "qc";
+  }
+
+  .portal-ads {
+    border-left: none;
+    border-top: 1px solid var(--color-border);
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .portal-ads img {
+    max-width: 160px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #0f172a;
+    --color-surface: #1e293b;
+    --color-topic-bg: #3b2f15;
+    --color-topic-border: #6b4e16;
+    --color-text: #e2e8f0;
+    --color-text-muted: #94a3b8;
+    --color-border: #334155;
+    --color-shadow: rgba(0, 0, 0, 0.45);
+  }
+}
