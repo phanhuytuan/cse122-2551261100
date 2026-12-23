@@ -1,0 +1,40 @@
+:root {
+  --color-dark-page-bg: #0f172a;
+  --color-dark-surface: #1e293b;
+  --color-dark-border: #334155;
+  --color-dark-text: #f1f5f9;
+  --color-dark-muted: #94a3b8;
+}
+
+.sidebar {
+  width: 230px;
+}
+
+.progress {
+  --bs-progress-height: 6px;
+}
+
+@media (max-width: 767px) {
+  .sidebar {
+    width: 100%;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body.bg-1 {
+    background-color: var(--color-dark-page-bg);
+    color: var(--color-dark-text);
+  }
+
+  .card,
+  .card-header.bg-white,
+  .list-group-item {
+    background-color: var(--color-dark-surface);
+    color: var(--color-dark-text);
+    border-color: var(--color-dark-border);
+  }
+
+  .fg-3 {
+    color: var(--color-dark-muted);
+  }
+}
