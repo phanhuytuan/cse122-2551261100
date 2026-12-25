@@ -1,22 +1,49 @@
 :root {
+  --container-max-width: 900px;
+  --carousel-height: 360px;
+  --carousel-height-mobile: 240px;
+  --focus-ring: #2563eb;
   --color-dark-page-bg: #0f172a;
   --color-dark-surface: #1e293b;
   --color-dark-border: #334155;
   --color-dark-text: #f1f5f9;
+  --color-dark-muted: #cbd5e1;
 }
 
 .container {
-  max-width: 900px;
+  max-width: var(--container-max-width);
 }
 
 .carousel-photo {
-  height: 360px;
+  height: var(--carousel-height);
   object-fit: cover;
+}
+
+.carousel-caption-box {
+  backdrop-filter: blur(4px);
+}
+
+.nav-pills .nav-link {
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-pills .nav-link:focus-visible,
+.carousel-overlay-controls button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 @media (max-width: 600px) {
   .carousel-photo {
-    height: 240px;
+    height: var(--carousel-height-mobile);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-pills .nav-link,
+  .carousel-item,
+  .tab-pane.fade {
+    transition: none;
   }
 }
 
@@ -24,6 +51,10 @@
   body.bg-1 {
     background-color: var(--color-dark-page-bg);
     color: var(--color-dark-text);
+  }
+
+  .nav-pills .nav-link:not(.active) {
+    color: var(--color-dark-muted);
   }
 
   .tab-content {
