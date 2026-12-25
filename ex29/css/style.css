@@ -1,12 +1,24 @@
 :root {
+  --container-max-width: 960px;
+  --focus-ring: #2563eb;
   --color-dark-page-bg: #0f172a;
   --color-dark-surface: #1e293b;
   --color-dark-border: #334155;
   --color-dark-text: #f1f5f9;
+  --color-dark-stripe: #273449;
 }
 
 .container {
-  max-width: 960px;
+  max-width: var(--container-max-width);
+}
+
+.col-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.page-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 @media (max-width: 576px) {
@@ -22,6 +34,22 @@
   }
 
   .card {
+    background-color: var(--color-dark-surface);
+    border-color: var(--color-dark-border);
+    color: var(--color-dark-text);
+  }
+
+  .table {
+    --bs-table-bg: var(--color-dark-surface);
+    --bs-table-color: var(--color-dark-text);
+    --bs-table-border-color: var(--color-dark-border);
+    --bs-table-striped-bg: var(--color-dark-stripe);
+    --bs-table-striped-color: var(--color-dark-text);
+    --bs-table-hover-bg: var(--color-dark-border);
+    --bs-table-hover-color: var(--color-dark-text);
+  }
+
+  .page-item:not(.active) .page-link {
     background-color: var(--color-dark-surface);
     border-color: var(--color-dark-border);
     color: var(--color-dark-text);
